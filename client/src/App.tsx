@@ -18,6 +18,7 @@ import Intel from "@/pages/Intel";
 import Tv from "@/pages/Tv";
 import Files from "@/pages/Files";
 import Downloads from "@/pages/Downloads";
+import CommandCenter from "@/pages/CommandCenter";
 
 type AuthStatus = "loading" | "authenticated" | "unauthenticated";
 
@@ -495,6 +496,7 @@ function Router() {
       <main className="flex-1 pl-20 relative">
         <LogoutControl />
         <Switch>
+          <Route path="/command-center" component={CommandCenter} />
           <Route path="/" component={Chat} />
           <Route path="/media" component={MediaWall} />
           <Route path="/nodes" component={Nodes} />
