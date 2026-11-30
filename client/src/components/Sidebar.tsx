@@ -1,10 +1,11 @@
 import { Link, useLocation } from "wouter";
-import { MessageSquare, Image, Activity, Cpu, Settings, Disc, Network, Tv, FolderOpen, Download } from "lucide-react";
+import { MessageSquare, Image, Activity, Cpu, Settings, Disc, Network, Tv, FolderOpen, Download, Command } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { NodeStatusBadge } from "./NodeStatusBadge";
 
 const navItems = [
+  { icon: Command, label: "Command Center", href: "/command-center" },
   { icon: MessageSquare, label: "Chat", href: "/" },
   { icon: Image, label: "Media", href: "/media" },
   { icon: Tv, label: "TV", href: "/tv" },

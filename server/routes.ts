@@ -75,26 +75,29 @@ type NodeTarget = {
 const SSH_TIMEOUT_MS = 6000;
 
 const NODE_TARGETS: NodeTarget[] = [
+  // Mini-Beast hosts Astra, so its metrics are collected locally.
   {
     name: "Mini-Beast", type: "Server",
     services: [
+      { name: "Astra", url: "http://localhost:5000/" },
       { name: "Ollama", url: "http://localhost:11434/api/tags" },
       { name: "Pi-hole", url: "http://localhost:80/admin/" },
       { name: "Portainer", url: "http://localhost:9000/api/status" },
       { name: "Open WebUI", url: "http://localhost:3003/" },
       { name: "Uptime Kuma", url: "http://localhost:3001/" },
-      { name: "Sonarr", url: "http://localhost:8989/" },
-      { name: "Radarr", url: "http://localhost:7878/" },
-      { name: "Transmission", url: "http://localhost:9091/" },
     ],
   },
-  { name: "Kratos", type: "Workstation", ts: "kratos-z440", ip: "100.78.38.80", sshUser: "comeau" },
+  // Atlas is the preferred primary compute and Proxmox host.
+  { name: "Atlas", type: "Compute / Proxmox", ts: "atlas", ip: "atlas", sshUser: "root" },
+  // Hades is retained in the fleet but expected to report offline while powered down.
   { name: "Hades", type: "Workstation", ts: "hades-z370-windows11", ip: "100.94.2.5", sshUser: "hades" },
+  { name: "Chronos", type: "Mac workstation", ts: "chronos", ip: "chronos", sshUser: "comeau" },
+  { name: "Talos", type: "Voice / utility server", ts: "talos", ip: "talos", sshUser: "comeau" },
+  { name: "Kratos", type: "Workstation", ts: "kratos-z440", ip: "100.78.38.80", sshUser: "comeau" },
   {
     name: "Hermes", type: "NAS", ts: "hermes", ip: "100.120.145.15", sshUser: "comeau",
     services: [{ name: "File Browser", url: "http://100.120.145.15:8080/" }],
   },
-  { name: "Phobos", type: "Device", ts: "phobos", ip: "100.74.155.53", sshUser: "comeau" },
 ];
 
 let lastStatusSnapshot: { nodes: any[]; checkedAt: string } | null = null;
